@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.1
+
+### Fixed
+
+- `UINav.move('d')` on a range input goes to the control beside it first. Left and right change a slider's value, so a button next to one could not be reached with a gamepad or the arrow keys.
+
 ## 0.8.0
 
 Tile maps, text, and types for your editor. Everything that worked in 0.7 works the same.

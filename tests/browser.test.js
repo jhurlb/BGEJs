@@ -245,3 +245,16 @@ test('Delve: the intro types itself out, the title fades to play, walls stop the
   await pg.waitForFunction(() => Scenes.current === 'over' && !Scenes.busy);
   assert.deepStrictEqual(pg.errors, []);
 });
+
+test('UINav: down from a slider reaches the button beside it, then the row below', async () => {
+  const pg = await page(); await pg.goto(`${srv.base}tests/blank.html`);
+  const r = await pg.evaluate(() => {
+    document.body.innerHTML = `<style>#a,#b,#c,#d{position:absolute;height:30px;width:120px;margin:0}</style>
+      <input type="range" id="a" min="0" max="100" value="50" style="left:20px;top:20px"><button id="b" style="left:160px;top:20px">Mute</button>
+      <input type="range" id="c" min="0" max="100" value="50" style="left:20px;top:70px"><button id="d" style="left:20px;top:120px">Done</button>`;
+    const at = () => document.activeElement.id, go = dir => { UINav.move(dir); return at(); }; document.getElementById('a').focus();
+    return [go('r'), document.getElementById('a').value, go('d'), go('l'), go('d'), go('d'), go('d')];
+  });
+  assert.deepStrictEqual(r, ['a', '55', 'b', 'a', 'b', 'c', 'd']);
+  assert.deepStrictEqual(pg.errors, []);
+});

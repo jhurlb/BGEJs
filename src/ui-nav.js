@@ -2,7 +2,7 @@
 /* ================================================================
    UI NAVIGATION for DOM menus with a gamepad or arrow keys: moves focus to the nearest focusable element in a direction.
      UINav.roots = () => [...document.querySelectorAll('.overlay')].filter(o => !o.hidden);   // where to look (default: the whole page)
-     UINav.move('u' | 'd' | 'l' | 'r');      // left / right on a focused range input changes its value
+     UINav.move('u' | 'd' | 'l' | 'r');      // left / right on a focused range input changes its value, so down also reaches what sits beside it
      UINav.onMove = () => playSound('tick');
    ================================================================ */
 const UINav = {
@@ -23,7 +23,11 @@ const UINav = {
     const a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
     const v = { l: [-1, 0], r: [1, 0], u: [0, -1], d: [0, 1] }[dir];
     let best = null, bs = Infinity;
-    for (const el of list) {
+    if (dir === 'd' && cur.type === 'range') for (const el of list) {
+      const b = el.getBoundingClientRect(), gap = b.left - a.right;
+      if (gap >= 0 && b.top < a.bottom && b.bottom > a.top && gap < bs) { bs = gap; best = el; }
+    }
+    if (!best) for (const el of list) {
       if (el === cur) continue;
       const b = el.getBoundingClientRect(), dx = b.left + b.width / 2 - ax, dy = b.top + b.height / 2 - ay;
       const along = dx * v[0] + dy * v[1], across = Math.abs(dx * v[1] - dy * v[0]);

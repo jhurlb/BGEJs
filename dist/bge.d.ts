@@ -1,4 +1,4 @@
-// BGEjs 0.8.0. Built from src/bge.d.ts by scripts/bundle.js; edit that, not this file.
+// BGEjs 0.8.1. Built from src/bge.d.ts by scripts/bundle.js; edit that, not this file.
 // Type declarations for BGEjs, for autocomplete and hints in an editor. The engine itself is plain JavaScript.
 // Put this file beside your game (next to bge.js) and add `/// <reference path="bge.d.ts" />` as the first line of
 // your game file, or list it in a jsconfig.json. tests/types.test.js checks every name here against the real engine.
